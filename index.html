@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Performance Analyzer - AI-Powered Learning Insights</title>
+    <meta name="description" content="Advanced student performance analysis using machine learning clustering and AI recommendations">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="app-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-section">
+                    <i class="fas fa-graduation-cap logo-icon"></i>
+                    <div class="logo-text">
+                        <h1>Student Performance Analyzer</h1>
+                        <p>AI-Powered Learning Insights & Recommendations</p>
+                    </div>
+                </div>
+                <div class="header-stats">
+                    <div class="stat-item">
+                        <span class="stat-number" id="totalStudents">0</span>
+                        <span class="stat-label">Students</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="totalClusters">3</span>
+                        <span class="stat-label">Clusters</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Add Student Section -->
+            <section class="add-student-section" id="addStudentSection">
+                <div class="section-header">
+                    <h2><i class="fas fa-user-plus"></i> Add New Student</h2>
+                    <p>Enter student information and quiz scores for AI analysis</p>
+                </div>
+                
+                <form id="addStudentForm" class="student-form" novalidate>
+                    <div class="form-group">
+                        <label for="studentName" class="form-label">
+                            <i class="fas fa-user"></i> Student Name
+                        </label>
+                        <input 
+                            type="text" 
+                            id="studentName" 
+                            name="name" 
+                            class="form-input" 
+                            placeholder="Enter student's full name"
+                            required
+                            autocomplete="name"
+                        >
+                        <div class="form-error" id="nameError"></div>
+                    </div>
+                    
+                    <div class="scores-section">
+                        <h3><i class="fas fa-chart-bar"></i> Subject Scores</h3>
+                        <div class="scores-grid">
+                            <div class="score-input-group">
+                                <label for="mathScore" class="score-label">
+                                    <i class="fas fa-calculator"></i> Mathematics
+                                </label>
+                                <input 
+                                    type="number" 
+                                    id="mathScore" 
+                                    name="math" 
+                                    class="score-input" 
+                                    min="0" 
+                                    max="100" 
+                                    placeholder="0-100"
+                                    required
+                                >
+                                <div class="score-indicator" id="mathIndicator"></div>
+                            </div>
+                            
+                            <div class="score-input-group">
+                                <label for="scienceScore" class="score-label">
+                                    <i class="fas fa-flask"></i> Science
+                                </label>
+                                <input 
+                                    type="number" 
+                                    id="scienceScore" 
+                                    name="science" 
+                                    class="score-input" 
+                                    min="0" 
+                                    max="100" 
+                                    placeholder="0-100"
+                                    required
+                                >
+                                <div class="score-indicator" id="scienceIndicator"></div>
+                            </div>
+                            
+                            <div class="score-input-group">
+                                <label for="englishScore" class="score-label">
+                                    <i class="fas fa-book"></i> English
+                                </label>
+                                <input 
+                                    type="number" 
+                                    id="englishScore" 
+                                    name="english" 
+                                    class="score-input" 
+                                    min="0" 
+                                    max="100" 
+                                    placeholder="0-100"
+                                    required
+                                >
+                                <div class="score-indicator" id="englishIndicator"></div>
+                            </div>
+                            
+                            <div class="score-input-group">
+                                <label for="historyScore" class="score-label">
+                                    <i class="fas fa-landmark"></i> History
+                                </label>
+                                <input 
+                                    type="number" 
+                                    id="historyScore" 
+                                    name="history" 
+                                    class="score-input" 
+                                    min="0" 
+                                    max="100" 
+                                    placeholder="0-100"
+                                    required
+                                >
+                                <div class="score-indicator" id="historyIndicator"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary btn-large">
+                            <i class="fas fa-plus-circle"></i>
+                            Add Student & Analyze
+                        </button>
+                        <button type="reset" class="btn btn-secondary">
+                            <i class="fas fa-undo"></i>
+                            Reset Form
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Cluster Statistics Section -->
+            <section class="cluster-stats-section" id="clusterStatsSection">
+                <div class="section-header">
+                    <h2><i class="fas fa-chart-pie"></i> Performance Clusters</h2>
+                    <p>AI-powered grouping of students based on performance patterns</p>
+                </div>
+                
+                <div id="clusterStats" class="cluster-stats-grid">
+                    <!-- Cluster statistics will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Students Analysis Section -->
+            <section class="students-analysis-section" id="studentsAnalysisSection">
+                <div class="section-header">
+                    <h2><i class="fas fa-users"></i> Students Analysis</h2>
+                    <p>Comprehensive analysis with personalized AI recommendations</p>
+                </div>
+                
+                <div class="analysis-controls">
+                    <div class="search-container">
+                        <i class="fas fa-search search-icon"></i>
+                        <input 
+                            type="text" 
+                            id="searchInput" 
+                            class="search-input" 
+                            placeholder="Search students by name..."
+                            autocomplete="off"
+                        >
+                    </div>
+                    
+                    <div class="filter-container">
+                        <label for="clusterFilter" class="filter-label">
+                            <i class="fas fa-filter"></i> Filter by Cluster
+                        </label>
+                        <select id="clusterFilter" class="filter-select">
+                            <option value="">All Clusters</option>
+                            <option value="0">High Performers</option>
+                            <option value="1">Average Performers</option>
+                            <option value="2">Low Performers</option>
+                        </select>
+                    </div>
+                    
+                    <div class="sort-container">
+                        <label for="sortSelect" class="sort-label">
+                            <i class="fas fa-sort"></i> Sort by
+                        </label>
+                        <select id="sortSelect" class="sort-select">
+                            <option value="name">Name</option>
+                            <option value="avg_score">Average Score</option>
+                            <option value="cluster">Cluster</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div id="studentsList" class="students-grid">
+                    <!-- Students will be loaded here -->
+                </div>
+                
+                <div id="noResultsMessage" class="no-results" style="display: none;">
+                    <i class="fas fa-search"></i>
+                    <h3>No students found</h3>
+                    <p>Try adjusting your search criteria or add a new student</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Student Detail Modal -->
+    <div id="studentModal" class="modal" role="dialog" aria-labelledby="modalTitle" aria-hidden="true">
+        <div class="modal-overlay" onclick="closeModal()"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Student Analysis</h2>
+                <button class="modal-close" onclick="closeModal()" aria-label="Close modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modalContent">
+                <!-- Student details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <h3>Analyzing Student Data</h3>
+            <p>AI is processing performance patterns and generating recommendations...</p>
+        </div>
+    </div>
+
+    <!-- Notification Container -->
+    <div id="notificationContainer" class="notification-container"></div>
+
+    <!-- Scripts -->
+    <script src="{{ url_for('static', filename='js/utils.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/api.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/ui.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
